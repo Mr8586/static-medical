@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Request a dental appointment at Bright Smile Dental Clinic. Demo booking form — not connected to a live scheduling system."
+    />
+    <title>Book an Appointment | Bright Smile Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Bright Smile Dental Clinic home">
+          <span class="logo-mark" aria-hidden="true">BS</span>
+          <span class="logo-text">
+            Bright Smile
+            <small>Dental Clinic</small>
+          </span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="http://localhost:5085/Account/Login" data-admin-login target="_blank" rel="noopener noreferrer">Staff login</a></li>
+          </ul>
+          <a class="nav-cta btn btn--primary btn--sm" href="appointment.html">Book Appointment</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Appointments</span>
+          <h1>Request your visit</h1>
+          <p class="lead">
+            Tell us your preferred date, time, and service. Our team would normally
+            confirm availability — on this demo site, submissions stay on the page only.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="appt-heading">
+        <div class="container" style="max-width: 760px">
+          <div class="form-panel">
+            <h2 id="appt-heading">Appointment request form</h2>
+            <div class="demo-banner" role="note">
+              This is a <strong>demo appointment form</strong>. It validates your
+              entries and shows a confirmation message, but it does
+              <strong>not</strong> book a real appointment until a booking backend is
+              configured.
+            </div>
+
+            <div
+              id="appointment-success"
+              class="form-success"
+              role="status"
+              tabindex="-1"
+              hidden
+            >
+              Request received for demo purposes only. Your details were validated
+              successfully, but no appointment was scheduled because this site has no
+              live booking backend.
+            </div>
+
+            <form id="appointment-form" novalidate>
+              <div class="form-grid form-grid--2">
+                <div class="form-field">
+                  <label for="appt-name">Patient name</label>
+                  <input id="appt-name" name="name" type="text" autocomplete="name" required />
+                  <span class="field-error" data-error-for="appt-name" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="appt-phone">Phone</label>
+                  <input id="appt-phone" name="phone" type="tel" autocomplete="tel" required />
+                  <span class="field-error" data-error-for="appt-phone" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="appt-email">Email</label>
+                  <input id="appt-email" name="email" type="email" autocomplete="email" required />
+                  <span class="field-error" data-error-for="appt-email" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="appt-service">Required dental service</label>
+                  <select id="appt-service" name="service" data-service-select required>
+                    <option value="">Select a service</option>
+                  </select>
+                  <span class="field-error" data-error-for="appt-service" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="appt-date">Preferred date</label>
+                  <input id="appt-date" name="date" type="date" required />
+                  <span class="hint">Choose today or a future date.</span>
+                  <span class="field-error" data-error-for="appt-date" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="appt-time">Preferred time</label>
+                  <select id="appt-time" name="time" required>
+                    <option value="">Select a time</option>
+                    <option value="08:00">8:00 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                  </select>
+                  <span class="field-error" data-error-for="appt-time" hidden></span>
+                </div>
+              </div>
+              <div class="form-field" style="margin-top: 1rem">
+                <label for="appt-notes">Additional notes <span class="hint">(optional)</span></label>
+                <textarea id="appt-notes" name="notes" rows="4" placeholder="Symptoms, insurance questions, or preferred clinician…"></textarea>
+              </div>
+              <div class="btn-group" style="margin-top: 1.5rem">
+                <button class="btn btn--primary" type="submit">Submit request</button>
+                <a class="btn btn--secondary" href="contact.html">Prefer to call or email?</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="logo" href="index.html">
+              <span class="logo-mark" aria-hidden="true">BS</span>
+              <span class="logo-text">
+                Bright Smile
+                <small style="color: rgba(232, 244, 248, 0.7)">Dental Clinic</small>
+              </span>
+            </a>
+            <p>
+              A modern dental clinic focused on gentle care, clear communication, and
+              healthy smiles for the whole family.
+            </p>
+            <div class="social-links" aria-label="Social media">
+              <a data-social-facebook href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v8h4v-8h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>
+              </a>
+              <a data-social-instagram href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5a5 5 0 100 10 5 5 0 000-10zm6.5-.9a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0zM12 9a3 3 0 110 6 3 3 0 010-6z"/></svg>
+              </a>
+              <a data-social-youtube href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.5 31.5 0 000 12a31.5 31.5 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.5 31.5 0 0024 12a31.5 31.5 0 00-.5-5.8zM9.8 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="appointment.html">Book Appointment</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="services.html#general">General Dentistry</a></li>
+              <li><a href="services.html#cleaning">Teeth Cleaning</a></li>
+              <li><a href="services.html#whitening">Teeth Whitening</a></li>
+              <li><a href="services.html#implants">Dental Implants</a></li>
+              <li><a href="services.html#cosmetic">Cosmetic Dentistry</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Visit us</h3>
+            <p data-clinic-address-lines>
+              <span>123 Sample Street, Suite 200</span><br />
+              <span>Demo City, ST 00000</span>
+            </p>
+            <p>
+              <a data-clinic-phone-link href="tel:+15550102345"
+                ><span data-clinic-phone>(555) 010-2345</span></a
+              ><br />
+              <a data-clinic-email-link href="mailto:hello@brightsmile-demo.example"
+                ><span data-clinic-email>hello@brightsmile-demo.example</span></a
+              >
+            </p>
+            <ul class="hours-list" data-clinic-hours>
+              <li><span>Monday – Friday</span><span>8:00 AM – 6:00 PM</span></li>
+              <li><span>Saturday</span><span>9:00 AM – 2:00 PM</span></li>
+              <li><span>Sunday</span><span>Closed</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; <span data-year>2026</span>
+            <span data-clinic-name>Bright Smile Dental Clinic</span>. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="http://localhost:5085/Account/Login" data-admin-login target="_blank" rel="noopener noreferrer">Staff login</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/clinic-config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
